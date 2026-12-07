@@ -115,7 +115,7 @@ runs:
     # Both roles are assumed directly from the job's OIDC token: no role
     # chaining, and no AWS_* variables from the job translated into inputs.
     - name: AWS credentials (state)
-      uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
       with:
         role-to-assume: ${{ steps.check.outputs.state-role-arn }}
         aws-region: ${{ inputs.state-region }}
@@ -130,7 +130,7 @@ runs:
         translate-env-variables: false
 
     - name: AWS credentials (target)
-      uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
       with:
         role-to-assume: ${{ steps.check.outputs.target-role-arn }}
         aws-region: ${{ inputs.target-region || inputs.state-region }}
